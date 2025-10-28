@@ -187,9 +187,12 @@ pub fn switch_level(input: Res<ButtonInput<KeyCode>>, mut windows: Query<&mut Wi
 
 /// System:
 /// Quits the app...
-pub fn quit(input: Res<ButtonInput<KeyCode>>) {
+pub fn quit(
+    input: Res<ButtonInput<KeyCode>>,
+    mut app_exit: MessageWriter<AppExit>
+) {
     if input.just_pressed(KeyCode::KeyQ) {
-        std::process::exit(0)
+        app_exit.write(AppExit::Success);
     }
 }
 
